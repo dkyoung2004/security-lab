@@ -29,11 +29,9 @@ int main(void){
     unsigned char decode[((SIZE / 3)* 4)+1] = {0};
     printf("input : ");
     fgets((char *)encode, sizeof(encode), stdin);
-    printf("print : \n");
-    for (int i = 0; encode[i*3] != '\0' && encode[i*3] != '\n'; i++){
-        Encoding(encode+(i*3),decode+(i*4));
-    }
-    for(int i = 0 ; i < SIZE;i++){
+    printf("print : ");
+    Encoding(encode,decode);
+    for(int i = 0 ; i < 4;i++){
         printf("%c ", table[(unsigned int)*(decode+i)]);
     }
     return 0;
